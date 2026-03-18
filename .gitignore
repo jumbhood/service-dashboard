@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Task plan
+task-plan.md
+
+# AI
+.claude

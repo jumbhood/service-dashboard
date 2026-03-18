@@ -1,0 +1,35 @@
+{
+  "ACCOUNT_MANAGER": ["*"],
+  "ADMIN": [
+    "GET /organizations/by-slug/:slug",
+    "GET /services",
+    "GET /services/stats",
+    "GET /services/:id",
+    "GET /services/:id/versions",
+    "GET /services/:id/versions/:vid",
+    "POST /services",
+    "PUT /services/:id",
+    "DELETE /services/:id",
+    "PATCH /services/:id/publish",
+    "POST /services/:id/versions",
+    "PUT /services/:id/versions/:vid",
+    "DELETE /services/:id/versions/:vid",
+    "GET /organizations/:id/users",
+    "POST /organizations/:id/users",
+    "PUT /organizations/:id/users/:uid",
+    "DELETE /organizations/:id/users/:uid",
+    "GET /auth/me",
+    "GET /auth/profile",
+    "PATCH /auth/me/password",
+    "POST /auth/logout"
+  ],
+  "GUEST": [
+    "GET /organizations/by-slug/:slug",
+    "GET /services",
+    "GET /services/:id",
+    "GET /services/:id/versions",
+    "GET /services/:id/versions/:vid",
+    "POST /auth/logout",
+    "GET /auth/me"
+  ]
+}
