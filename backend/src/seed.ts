@@ -16,8 +16,8 @@ async function seed() {
   const versionRepo = AppDataSource.getRepository(Version);
 
   // ── Account Manager (from env) ────────────────────────────────────────────
-  const amEmail = process.env.SEED_ACCOUNT_MANAGER_EMAIL || 'admin@system.local';
-  const amPassword = process.env.SEED_ACCOUNT_MANAGER_PASSWORD || 'changeme123';
+  const amEmail = process.env.SEED_ACCOUNT_MANAGER_EMAIL || 'am@test.com';
+  const amPassword = process.env.SEED_ACCOUNT_MANAGER_PASSWORD || '123456';
 
   let accountManager = await userRepo.findOne({ where: { email: amEmail } });
   if (!accountManager) {
@@ -31,21 +31,6 @@ async function seed() {
     console.log(`Created Account Manager: ${amEmail}`);
   } else {
     console.log(`Account Manager already exists: ${amEmail}`);
-  }
-
-  // ── Account Manager (fixed dev account) ───────────────────────────────────
-  let devAM = await userRepo.findOne({ where: { email: 'am@test.com' } });
-  if (!devAM) {
-    devAM = userRepo.create({
-      email: 'am@test.com',
-      passwordHash: await bcrypt.hash('123456', 10),
-      role: UserRole.ACCOUNT_MANAGER,
-      organizationId: null,
-    });
-    await userRepo.save(devAM);
-    console.log('Created Account Manager: am@test.com / 123456');
-  } else {
-    console.log('Account Manager already exists: am@test.com');
   }
 
   // ── Sample Organization ───────────────────────────────────────────────────
@@ -275,6 +260,12 @@ async function seed() {
       await versionRepo.save(version);
     }
 
+    const latestVersion = data.versions[data.versions.length - 1];
+    await serviceRepo.update(service.id, {
+      versionCount: data.versions.length,
+      latestDescription: latestVersion.desc,
+    });
+
     console.log(`Created: ${data.name} (${data.versions.length} version${data.versions.length > 1 ? 's' : ''})`);
   }
 
@@ -282,7 +273,7 @@ async function seed() {
   console.log('\nSeed complete.');
   console.log('─────────────────────────────────────');
   console.log(`Total services: ${serviceData.length} (${serviceData.filter(s => s.published).length} published, ${serviceData.filter(s => !s.published).length} unpublished)`);
-  console.log('Account Manager: admin@system.local / changeme123');
+  console.log('Account Manager: am@test.com / 123456');
   console.log('Org admin:       admin@test.com / 123456');
   console.log('Org dashboard:   http://localhost:3000/acme-corp');
   console.log('─────────────────────────────────────');
